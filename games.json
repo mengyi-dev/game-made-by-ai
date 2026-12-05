@@ -1,0 +1,17 @@
+[
+  {
+    "id": "angkor-wizard-chess",
+    "title": "Angkor Wizard's Chess",
+    "subtitle": "ចត្រង្គអង្គរ",
+    "description": "3D Khmer Angkor-inspired Wizard's Chess arena with sculpted Sacred Marble & Obsidian pieces, vs Khmer AI & 2-player local modes, orbit camera presets, shatter captures, and procedural Tone.js temple acoustics.",
+    "path": "./games/angkor-wizard-chess/index.html",
+    "preview": "./games/angkor-wizard-chess/preview.gif",
+    "aiModel": "Gemini",
+    "genre": "Strategy",
+    "tech": ["Three.js", "Chess.js", "Tone.js", "WebGL"],
+    "players": "1P vs AI · 2P Local",
+    "controls": "Tap piece to move · Drag to orbit · Scroll/Pinch to zoom",
+    "featured": true,
+    "addedAt": "2026-10-15"
+  }
+]

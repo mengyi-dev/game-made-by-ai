@@ -1,76 +1,86 @@
-# Game Made by AI
+# Game Made by AI — Multi-Game Browser Arcade
 
 <p align="left">
-  <img src="https://img.shields.io/badge/3D%20Engine-Three.js%20r128-000000?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js" />
-  <img src="https://img.shields.io/badge/Logic-Chess.js-F59E0B?style=flat-square" alt="Chess.js" />
-  <img src="https://img.shields.io/badge/Audio-Tone.js%20Synth-10B981?style=flat-square" alt="Tone.js" />
-  <img src="https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square" alt="MIT License" />
+  <a href="https://mengyi-dev.github.io/game-made-by-ai/"><img src="https://img.shields.io/badge/Live%20Arcade-Play%20Online-F59E0B?style=flat-square&logo=githubpages&logoColor=000" alt="Play Live Arcade" /></a>
+  <img src="https://img.shields.io/badge/3D%20Engine-Three.js%20%7C%20WebGL-000000?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/Deploy-GitHub%20Pages%20%7C%20Vercel-0EA5E9?style=flat-square" alt="Deploy Ready" />
+  <img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square" alt="MIT License" />
 </p>
 
-A collection of playable browser games built through **AI-assisted engineering workflows** — zero build setup required, running directly in modern desktop and mobile browsers.
+**Live Arcade:** [https://mengyi-dev.github.io/game-made-by-ai/](https://mengyi-dev.github.io/game-made-by-ai/)
+
+A scalable, zero-install **AI-built browser game arcade**. Every game lives in its own self-contained folder under `games/<slug>/` and is registered in [`games.json`](./games.json), powering an automatic searchable, filterable arcade hub (`index.html`) ready for **GitHub Pages** and **Vercel**.
 
 ## Live Preview
 
 <p align="center">
-  <img src="./assets/preview.gif" alt="Angkor Wizard's Chess 3D Three.js WebGL gameplay preview" width="820" />
+  <img src="./games/angkor-wizard-chess/preview.gif" alt="Angkor Wizard's Chess 3D Three.js WebGL gameplay preview" width="820" />
 </p>
 
 ---
 
-## Featured Game
+## Playable Games Catalog
 
-### ចត្រង្គអង្គរ • Angkor Wizard's Chess
+| Game | AI Model | Genre | Tech Stack | Entry |
+| :--- | :---: | :---: | :--- | :--- |
+| **Angkor Wizard's Chess (`ចត្រង្គអង្គរ`)** | `Gemini` | Strategy | Three.js, Chess.js, Tone.js, WebGL | [`games/angkor-wizard-chess/`](./games/angkor-wizard-chess/index.html) |
 
-Located at [`gemini/argon/Angkor-Wizard-Chess.html`](./gemini/argon/Angkor-Wizard-Chess.html) and launchable from the root [`index.html`](./index.html) portal.
-
-| Feature | Details |
-| :--- | :--- |
-| **3D WebGL Sanctuary** | Built with **Three.js r128** featuring sculpted Marble vs. Obsidian chess pieces, shatter capture effects, and smooth orbit/zoom camera controls |
-| **Full Chess Rules & AI** | Powered by **Chess.js** with **vs Khmer AI** and **2-Player Pass & Play** modes, move undo, captured material score, and pawn ascension modal (Apsara Queen, Prang Tower, Garuda Sage, Naga Steed) |
-| **Procedural Temple Audio** | Synthesized stone slides, Khmer bronze chimes, and shatter strikes via **Tone.js** with one-tap mute toggle |
-| **Responsive HUD** | Material Design 3 glassmorphism HUD with Khmer Kbach corner accents, camera angle presets, and touch/pinch gestures |
+*(Add more entries to [`games.json`](./games.json) — the arcade hub automatically updates filters, counts, and cards.)*
 
 ---
 
-## Play Locally
-
-Open `index.html` directly in your browser, or run a local static server from the repository root:
-
-```powershell
-# Using Python
-python -m http.server 8080
-
-# Or using Node.js
-npx serve .
-```
-
-Then open `http://localhost:8080` and click **▶ Launch Angkor Wizard's Chess**.
-
----
-
-## Automated Validation
-
-Verify HTML structure, local launcher links, required HUD elements, and inline JavaScript syntax (Node 18+):
-
-```powershell
-node --test
-```
-
----
-
-## Repository Structure
+## Scalable Project Structure
 
 ```text
 game-made-by-ai/
+├── index.html                           # Dynamic Arcade Hub (search, model & genre filters)
+├── games.json                           # Single source of truth catalog for all games
 ├── assets/
-│   └── preview.gif                          # Live 3D WebGL gameplay preview GIF
-├── index.html                               # Arcade launcher (GitHub Pages ready)
-├── gemini/
-│   └── argon/
-│       └── Angkor-Wizard-Chess.html         # 3D Three.js + Chess.js + Tone.js game
+│   ├── arcade.css                       # Arcade hub styling
+│   └── arcade.js                        # Catalog loader, filter/search engine, card renderer
+├── games/
+│   └── angkor-wizard-chess/
+│       ├── index.html                   # Self-contained 3D game
+│       └── preview.gif                  # Per-game animated card preview
+├── gemini/argon/Angkor-Wizard-Chess.html # Backwards-compatible redirect shim
+├── .github/workflows/deploy-pages.yml   # Automated test + GitHub Pages deployment
+├── vercel.json                          # Zero-config Vercel static deployment config
 ├── tests/
-│   └── validate.test.mjs                    # HTML, link, and JS syntax verification
+│   └── validate.test.mjs                # Validates games.json, every game's JS syntax, & GIFs
 └── LICENSE
+```
+
+---
+
+## How to Add a New Game (3 Steps)
+
+1. **Create a game folder:** Add `games/<your-game-slug>/index.html` (plus any game-local assets and an optional `preview.gif`).
+2. **Register it in [`games.json`](./games.json):** Append one object with `id`, `title`, `description`, `path`, `preview`, `aiModel`, `genre`, `tech`, `players`, and `addedAt`.
+3. **Validate & push:**
+   ```powershell
+   node --test
+   git add -A
+   git commit -m "feat: add <your-game-slug>"
+   git push origin main
+   ```
+
+---
+
+## Hosting (GitHub Pages & Vercel)
+
+- **GitHub Pages (automatic via Actions):** In GitHub repository **Settings → Pages**, set **Source** to **GitHub Actions**. Every push to `main` runs `node --test` and publishes live at `https://mengyi-dev.github.io/game-made-by-ai/`.
+- **Vercel (one-click static deploy):** Import `mengyi-dev/game-made-by-ai` in Vercel (uses `vercel.json` with zero build step) or deploy from CLI with `npx vercel --prod`.
+
+---
+
+## Local Development & Testing
+
+```powershell
+# Run local static server
+python -m http.server 8080
+
+# Run automated schema, JS syntax, link, and asset validation
+node --test
 ```
 
 ---
