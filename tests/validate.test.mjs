@@ -57,3 +57,10 @@ test("Angkor-Wizard-Chess.html has valid inline JS syntax and required HUD eleme
     );
   });
 });
+
+test("assets/preview.gif exists and has a valid GIF header", () => {
+  const gifPath = path.join(rootDir, "assets", "preview.gif");
+  assert.ok(fs.existsSync(gifPath), "Missing assets/preview.gif");
+  const header = fs.readFileSync(gifPath).subarray(0, 6).toString("ascii");
+  assert.match(header, /^GIF8[79]a$/);
+});

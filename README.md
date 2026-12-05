@@ -9,6 +9,12 @@
 
 A collection of playable browser games built through **AI-assisted engineering workflows** — zero build setup required, running directly in modern desktop and mobile browsers.
 
+## Live Preview
+
+<p align="center">
+  <img src="./assets/preview.gif" alt="Angkor Wizard's Chess 3D Three.js WebGL gameplay preview" width="820" />
+</p>
+
 ---
 
 ## Featured Game
@@ -56,6 +62,8 @@ node --test
 
 ```text
 game-made-by-ai/
+├── assets/
+│   └── preview.gif                          # Live 3D WebGL gameplay preview GIF
 ├── index.html                               # Arcade launcher (GitHub Pages ready)
 ├── gemini/
 │   └── argon/
